@@ -28,9 +28,16 @@ Python 3.11 or newer. Individual modules need their underlying tool on `PATH`; a
 | `grep_search` | Pattern sweep across case evidence |
 | `access_log_analysis` | Web server log analysis |
 
+Each module is a `*_module.py` file at the repo root declaring a
+`MODULE_DESCRIPTION`. Modules are discovered at runtime rather than from a
+static list, so the authoritative set for a running platform comes from the
+Citadel API:
+
 ```bash
-anvil list
+curl -s "$CITADEL_API/modules" | jq '.[].key'
 ```
+
+Anvil is a library and installs no console script.
 
 ## Writing a module
 
